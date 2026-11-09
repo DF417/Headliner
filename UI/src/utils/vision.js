@@ -5,7 +5,7 @@ import {
   DrawingUtils,
 } from "@mediapipe/tasks-vision";
 
-import "./style.css";
+import "./vision.css";
 
 const video = document.querySelector("#webcam");
 const canvas = document.querySelector("#output");

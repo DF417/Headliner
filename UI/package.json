@@ -12,6 +12,12 @@
     "vite": "^8.3.0"
   },
   "dependencies": {
-    "@mediapipe/tasks-vision": "^1.1.0"
+    "@mantine/core": "^9.7.4",
+    "@mantine/dropzone": "^9.7.4",
+    "@mediapipe/tasks-vision": "^1.1.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "react-dom": "^19.3.1",
+    "react-dropzone": "^20.1.4",
+    "react-pdf": "^11.0.0"
   }
 }
