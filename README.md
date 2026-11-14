@@ -4,12 +4,7 @@
 
 This project demonstrates real-time facial landmark tracking using MediaPipe in a web browser. It uses a webcam to detect a face and display landmarks that follow facial movements.
 
-This is an initial experiment for our hands-free page-turning project. It helps us test facial tracking before implementing head movement gestures to turn PDF pages.
-
-## Sources
-
-- Official MediaPipe Face Landmarker Web Guide: https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker/web_js
-- MediaPipe Tasks Vision npm Package: https://www.npmjs.com/package/@mediapipe/tasks-vision
+You can turn pages by tilting your head toward a shoulder, turning your face left or right (yaw), or using the arrows in the viewer.
 
 ## Requirements
 
@@ -17,44 +12,37 @@ This is an initial experiment for our hands-free page-turning project. It helps 
 - A webcam
 - A supported web browser, such as Google Chrome
 - An internet connection to load the MediaPipe model and WebAssembly files
+- A PDF with at least three pages for testing both directions
 
-## Setup
+## Setup & Running
 
 1. Open a terminal at the root of the `Headliner` repository.
-2. Navigate to the MediaPipe tutorial folder:
+2. Run these commands
 
    ```bash
-   cd tutorials/mediapipe-face-landmarker
-   ```
-
-3. Install the required dependencies:
-
-   ```bash
-   npm install
-   ```
-
-## Running the Project
-
-1. Make sure your terminal is inside the `tutorials/mediapipe-face-landmarker` folder.
-2. Start the development server:
-
-   ```bash
+   cd UI
+   npm ci
    npm run dev
    ```
+ Open the local URL displayed in the terminal, usually `http://localhost:5173/
 
-3. Open the local URL displayed in the terminal, usually `http://localhost:5173/`.
-4. Click **Start webcam tracking**.
-5. Allow the browser to access your webcam.
-6. Move your head and check that the facial landmarks follow your movements.
+## Testing Gesture Controls
 
-## Expected Result
+1. Open a PDF and use the arrows to go to page 2.
+2. Open **Gesture setup**, select **Tilt toward shoulder**, and click **Start camera**. Allow camera access when prompted.
+3. Click **Calibrate** and hold your normal playing position still for about one second. Close the setup panel and wait for **Ready for a gesture**.
+4. Tilt toward one shoulder and hold briefly. Check that the PDF moves one page and the counter updates. Keep holding to confirm that the same gesture only turns one page.
+5. Return to your calibrated position and wait for the ready message before trying the opposite direction. Use **Reverse directions** if the page turns are backward.
+6. To test yaw, open **Gesture setup**, select **Turn left / right**, and calibrate again. Close the panel and turn your face left or right to test both directions.
 
-The webcam feed should appear on the page, with facial landmarks drawn over the detected face. The status message should indicate when a face is being tracked.
+Use **Pause gestures** to temporarily disable gesture page turns. 
+Use **Stop camera** or close the PDF viewer to end tracking.
 
 ## Notes
 
-The application processes webcam video in the browser. It loads the MediaPipe model and WebAssembly resources from online URLs, so an internet connection is required.
+The webcam feed is processed in the browser. Camera preview is optional. You can adjust the trigger angle and cooldown in **Gesture setup**.
 
-## Next Steps
+## Sources
 
-Explore detecting head tilts and nods to support hands-free PDF page turning.
+- Official MediaPipe Face Landmarker Web Guide: https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker/web_js
+- MediaPipe Tasks Vision npm Package: https://www.npmjs.com/package/@mediapipe/tasks-vision

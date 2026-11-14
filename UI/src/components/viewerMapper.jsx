@@ -37,5 +37,9 @@ function getKind(file) {
 
 export default function Viewer({ file }) {
   const Component = VIEWERS[getKind(file)];
-  return <Component file={file} />;
-}
+  return (
+    <Component
+    key={`${file.name}-${file.size}-${file.lastModified}`}
+    file={file}
+  />
+);}
