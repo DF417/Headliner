@@ -4,6 +4,7 @@ import {
   FilesetResolver,
 } from "@mediapipe/tasks-vision";
 import { Button, Drawer, Group, Text } from "@mantine/core";
+import { GearIcon } from "@phosphor-icons/react";
 
 export default function GestureControls({
   onNextPage,
@@ -23,11 +24,12 @@ export default function GestureControls({
   const [threshold, setThreshold] = useState(15);
   const [cooldownMs, setCooldownMs] = useState(1200);
   const [reverse, setReverse] = useState(false);
-  const [showPreview, setShowPreview] = useState(false);
+  const [showPreview, setShowPreview] = useState(true);
   const [setupOpen, setSetupOpen] = useState(false);
+  const [testing, setTesting] = useState(false);
+  const [lastGesture, setLastGesture] = useState(null);
   const [status, setStatus] = useState("Start the camera to begin.");
 
-  // The camera loop reads the latest React props and settings.
   const latest = useRef({});
 
   latest.current = {
@@ -39,6 +41,8 @@ export default function GestureControls({
     threshold,
     cooldownMs,
     reverse,
+    setupOpen,
+    testing,
   };
 
   const detector = useRef({
@@ -59,10 +63,26 @@ export default function GestureControls({
     d.candidate = null;
     d.candidateAt = 0;
   }
+  
+  useEffect(() => {
+    resetGesture();
+    setLastGesture(null);
+  }, [setupOpen, testing]);
+  
+  useEffect(() => { if (!lastGesture) return;
+    const timer = setTimeout(() => { 
+      setLastGesture(null);
+    }, 600);
+    
+    return () => clearTimeout(timer);
+  }, [lastGesture]);
 
   function stopCamera() {
     // Invalidate a startup request that might still be loading.
     sessionRef.current += 1;
+    
+    setTesting(false);
+    setLastGesture(null);
 
     cancelAnimationFrame(frameRef.current);
     streamRef.current?.getTracks().forEach((track) => track.stop());
@@ -166,7 +186,15 @@ export default function GestureControls({
       return;
     }
 
-    if (!options.enabled || options.paused) {
+    const liveTestActive = options.setupOpen && options.testing;
+
+    if (options.setupOpen && !options.testing) {
+      resetGesture();
+      setStatus("Close Calibration to turn pages, or select Start Live Test.");
+      return;
+    }
+
+    if (!liveTestActive && (!options.enabled || options.paused)) {
       resetGesture();
       setStatus(options.paused ? "Gestures paused." : "Waiting for the PDF.");
       return;
@@ -214,7 +242,9 @@ export default function GestureControls({
     // Require 300 ms of continuous movement beyond the threshold.
     if (now - d.candidateAt < 300) return;
 
-    if (direction > 0) {
+    if  (liveTestActive) {
+      setLastGesture({ direction, at: now });
+    } else if (direction > 0) {
       options.onNextPage();
     } else {
       options.onPreviousPage();
@@ -337,6 +367,9 @@ export default function GestureControls({
   }
 
   function calibrate() {
+    setTesting(false);
+    setLastGesture(null);
+    
     detector.current.neutral = null;
     resetGesture();
 
@@ -349,6 +382,8 @@ export default function GestureControls({
   }
 
   function changeMode(event) {
+    setTesting(false);
+    setLastGesture(null);
     setMode(event.target.value);
 
     detector.current.neutral = null;
@@ -361,30 +396,123 @@ export default function GestureControls({
   
   return (
     <>
-      <Group gap="sm">
-        <Text size="sm" role={setupOpen ? undefined : "status"}>
-          {status}
-        </Text>
+      <Group justify="flex-end" gap="sm" wrap="wrap">
+        <Button
+          color={running ? "green" : "#2563EB"}
+          disabled={loading}
+          onClick={() => {
+            if (running) {
+              stopCamera();
+            } else {
+              setSetupOpen(true);
+              startCamera();
+            }
+          }}
+        >
+          {loading ? "Starting camera..." : running ? "Stop Camera" : "Start Camera"}
+        </Button>
 
         <Button
-          size="xs"
-          variant="default"
+          color="#2563EB"
+          leftSection={<GearIcon size={18} aria-hidden="true"/>}
           onClick={() => setSetupOpen(true)}
         >
-          Gesture setup
-        </Button>
+          Calibration
+        </Button>  
       </Group>
+
+      <Text
+        size="sm"
+        fw={500}
+        ta="right"
+        role={setupOpen ? undefined : "status"}
+      >
+        {status}
+      </Text>
 
       <Drawer
         opened={setupOpen}
-        onClose={() => setSetupOpen(false)}
+        onClose={() => {
+          setTesting(false);
+          setSetupOpen(false);
+          resetGesture();
+        }}
         position="right"
-        title="Gesture setup"
+        title="Calibration"
+        size="sm"
+        keepMounted
+        keepMountedMode="display-none"
       >
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-          <Text size="sm" role="status">
-            {status}
+          <Text size="sm" c="dimmed">
+            Tune your gestures before you play.
           </Text>
+
+        <Text size="sm" fw={600}>
+          Camera alignment
+        </Text>
+
+        <div
+          style={{
+            display: showPreview ? "block" : "none",
+            position: "relative",
+            aspectRatio: "4 / 3",
+            overflow: "hidden",
+            borderRadius: 8,
+            background: "#111827",
+            }}
+          >
+
+           <video
+            ref={videoRef}
+            autoPlay
+            muted
+            playsInline
+            aria-label="Camera alignment preview"
+            style={{
+              display: "block",
+              width: "100%",
+              height: "100%",
+              objectFit: "contain",
+              transform: "scaleX(-1)",
+            }} 
+          />
+          
+          {running && (
+            <div
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              top: "15%",
+              left: "30%",
+              width: "40%",
+              height: "70%",
+              border: "2px dashed white",
+              borderRadius: "50%",
+              pointerEvents: "none",
+            }}
+          />
+        )}
+
+        {!running && (
+          <Text
+            size="sm"
+            c="white"
+            style={{
+              position: "absolute",
+              inset: 0,
+              display: "grid",
+              placeItems: "center",
+            }}
+          >
+            {loading ? "Starting camera..." : "Camera off"}
+          </Text>
+        )}
+      </div>
+
+      <Text size="xs" c="dimmed">
+        Center your face in the guide while holding your normal playing position.
+      </Text>
 
           <label>
             Movement{" "}
@@ -436,18 +564,6 @@ export default function GestureControls({
           </label>
 
           <Group gap="sm">
-            <Button onClick={startCamera} disabled={running || loading}>
-              {loading ? "Starting..." : "Start camera"}
-            </Button>
-
-            <Button
-              variant="default"
-              onClick={stopCamera}
-              disabled={!running && !loading}
-            >
-              Stop camera
-            </Button>
-
             <Button onClick={calibrate} disabled={!running}>
               Calibrate
             </Button>
@@ -464,6 +580,61 @@ export default function GestureControls({
             </Button>
           </Group>
 
+          <div
+            style={{
+            border: "1px solid var(--mantine-color-default-border)",
+            borderRadius: 10,
+            padding: 16,
+            }}
+          >
+            <Text fw={600}>Gesture Test</Text>
+
+            <Text size="sm" c="dimmed" mt={4}>
+              Calibrate first, then try both directions. Your score stays
+              on its current page while testing.
+            </Text>
+
+            <Group justify="space-between" mt="md" mb="md">
+              <Text
+                fw={600}
+                style={{
+                  padding: "10px 14px",
+                  borderRadius: 8,
+                  color: lastGesture?.direction === -1 ? "#86efac" : undefined,
+                  background:
+                    lastGesture?.direction === -1 ? "#14532d" : "transparent",
+                }}
+              >
+                ← Previous
+              </Text>
+            
+            <Text
+              fw={600}
+              style={{
+                padding: "10px 14px",
+                borderRadius: 8,
+                color: lastGesture?.direction === 1 ? "#86efac" : undefined,
+                background:
+                lastGesture?.direction === 1 ? "#14532d" : "transparent",
+              }}
+            >
+              Next →
+            </Text>
+          </Group>
+
+          <Button
+            fullWidth
+            disabled={!running}
+            variant={testing ? "outline" : "filled"}
+            onClick={() => {
+              resetGesture();
+              setTesting((value) => !value);
+            }}
+          >
+            {testing ? "Stop Live Test" : "Start Live Test"}
+          </Button>
+        </div>
+
           <label>
             <input
               type="checkbox"
@@ -474,20 +645,6 @@ export default function GestureControls({
           </label>
         </div>
       </Drawer>
-
-      <video
-        ref={videoRef}
-        autoPlay
-        muted
-        playsInline
-        style={{
-          display: showPreview ? "block" : "none",
-          width: "100%",
-          maxWidth: 320,
-          transform: "scaleX(-1)",
-          marginTop: 12,
-        }}
-      />
     </>
   );
 }
