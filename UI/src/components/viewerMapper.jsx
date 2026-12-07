@@ -35,11 +35,12 @@ function getKind(file) {
   return "unknown";
 }
 
-export default function Viewer({ file }) {
+export default function Viewer({ file, onPageControls }) {
   const Component = VIEWERS[getKind(file)];
   return (
     <Component
     key={`${file.name}-${file.size}-${file.lastModified}`}
     file={file}
+    onPageControls={onPageControls}
   />
 );}

@@ -4,12 +4,15 @@ import {
   FilesetResolver,
 } from "@mediapipe/tasks-vision";
 import { Button, Drawer, Group, Text } from "@mantine/core";
-import { GearIcon } from "@phosphor-icons/react";
 
+// Rendered as the settings drawer. The header owns the open state (gear icon);
+// page turns are forwarded to whichever viewer is currently open.
 export default function GestureControls({
   onNextPage,
   onPreviousPage,
   enabled,
+  opened,
+  onClose,
 }) {
   const videoRef = useRef(null);
   const trackerRef = useRef(null);
@@ -25,7 +28,6 @@ export default function GestureControls({
   const [cooldownMs, setCooldownMs] = useState(1200);
   const [reverse, setReverse] = useState(false);
   const [showPreview, setShowPreview] = useState(true);
-  const [setupOpen, setSetupOpen] = useState(false);
   const [testing, setTesting] = useState(false);
   const [lastGesture, setLastGesture] = useState(null);
   const [status, setStatus] = useState("Start the camera to begin.");
@@ -41,7 +43,7 @@ export default function GestureControls({
     threshold,
     cooldownMs,
     reverse,
-    setupOpen,
+    setupOpen: opened,
     testing,
   };
 
@@ -67,7 +69,7 @@ export default function GestureControls({
   useEffect(() => {
     resetGesture();
     setLastGesture(null);
-  }, [setupOpen, testing]);
+  }, [opened, testing]);
   
   useEffect(() => { if (!lastGesture) return;
     const timer = setTimeout(() => { 
@@ -106,7 +108,7 @@ export default function GestureControls({
   }
 
   useEffect(() => {
-    // React runs this cleanup when the PDF viewer closes.
+    // React runs this cleanup when the app unmounts.
     return () => {
       sessionRef.current += 1;
       cancelAnimationFrame(frameRef.current);
@@ -190,7 +192,7 @@ export default function GestureControls({
 
     if (options.setupOpen && !options.testing) {
       resetGesture();
-      setStatus("Close Calibration to turn pages, or select Start Live Test.");
+      setStatus("Close Settings to turn pages, or select Start Live Test.");
       return;
     }
 
@@ -395,55 +397,36 @@ export default function GestureControls({
   }
   
   return (
-    <>
-      <Group justify="flex-end" gap="sm" wrap="wrap">
-        <Button
-          color={running ? "green" : "#2563EB"}
-          disabled={loading}
-          onClick={() => {
-            if (running) {
-              stopCamera();
-            } else {
-              setSetupOpen(true);
-              startCamera();
-            }
-          }}
-        >
-          {loading ? "Starting camera..." : running ? "Stop Camera" : "Start Camera"}
-        </Button>
-
-        <Button
-          color="#2563EB"
-          leftSection={<GearIcon size={18} aria-hidden="true"/>}
-          onClick={() => setSetupOpen(true)}
-        >
-          Calibration
-        </Button>  
-      </Group>
-
-      <Text
-        size="sm"
-        fw={500}
-        ta="right"
-        role={setupOpen ? undefined : "status"}
-      >
-        {status}
-      </Text>
-
-      <Drawer
-        opened={setupOpen}
-        onClose={() => {
-          setTesting(false);
-          setSetupOpen(false);
-          resetGesture();
-        }}
-        position="right"
-        title="Calibration"
-        size="sm"
-        keepMounted
-        keepMountedMode="display-none"
-      >
+    <Drawer
+      opened={opened}
+      onClose={() => {
+        setTesting(false);
+        resetGesture();
+        onClose();
+      }}
+      position="right"
+      offset={8}
+      radius="md"
+      title="Settings"
+      size="sm"
+      keepMounted
+      keepMountedMode="display-none"
+    >
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <Group justify="space-between" gap="sm" wrap="nowrap">
+            <Button
+              color={running ? "green" : "#2563EB"}
+              disabled={loading}
+              onClick={() => (running ? stopCamera() : startCamera())}
+            >
+              {loading ? "Starting camera..." : running ? "Stop Camera" : "Start Camera"}
+            </Button>
+          </Group>
+
+          <Text size="sm" fw={500} role="status" aria-live="polite">
+            {status}
+          </Text>
+
           <Text size="sm" c="dimmed">
             Tune your gestures before you play.
           </Text>
@@ -644,7 +627,6 @@ export default function GestureControls({
             {" "}Show camera preview
           </label>
         </div>
-      </Drawer>
-    </>
+    </Drawer>
   );
 }

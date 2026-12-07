@@ -1,15 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
-import { ActionIcon, Stack, Group, Switch, Text } from "@mantine/core";
+import { Stack, Group, Switch, Text } from "@mantine/core";
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
-import GestureControls from "./GestureControls.jsx";
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   "pdfjs-dist/build/pdf.worker.min.mjs",
   import.meta.url
 ).toString()
 
-export default function PdfViewer({ file }) {
+export default function PdfViewer({ file, onPageControls }) {
   const [numPages, setNumPages] = useState(0)
   const [page, setPage] = useState(1)
 
@@ -19,15 +18,16 @@ export default function PdfViewer({ file }) {
 
   const pageHeight = 700; // hardset for now
 
+  // Expose page turns to the gesture controls once the PDF has loaded
+  useEffect(() => {
+    if (!onPageControls || numPages === 0) return;
+    onPageControls({ next, prev });
+    return () => onPageControls(null);
+  }, [numPages, onPageControls]);
+
   return (
     <>
       <Stack w="100%">
-         <GestureControls
-           onNextPage={next}
-          onPreviousPage={prev}
-          enabled={numPages > 0}
-        />
-        
         {/* Page numbers and spread toggle */}
         <Group justify="space-between" mb="sm" w="100%">
           <Text>

@@ -12,7 +12,7 @@
 *  persistent storage - files, settings
 */
 
-import { useState } from "react"
+import { useCallback, useRef, useState } from "react"
 import { AppShell, Group, Title } from "@mantine/core"
 import Dashboard from "./pages/dashboard"
 import Display from "./pages/display"
@@ -21,19 +21,32 @@ import SettingsDrawer from "./components/drawer"
 function App() {
   const [file, setFile] = useState(null);
 
+  // The open viewer registers its page-turn functions here so the
+  // gesture controls in the header can turn pages.
+  const pageControls = useRef(null);
+  const [canTurnPages, setCanTurnPages] = useState(false);
+  const registerPageControls = useCallback((controls) => {
+    pageControls.current = controls;
+    setCanTurnPages(Boolean(controls));
+  }, []);
+
   return (
     <AppShell header={{ height: 60 }} padding="md">
       {/* Navbar: title left, settings right */}
       <AppShell.Header>
         <Group h="100%" px="md" justify="space-between" wrap="nowrap">
           <Title order={3}>Headliner</Title>
-          <SettingsDrawer />
+          <SettingsDrawer
+            onNextPage={() => pageControls.current?.next()}
+            onPreviousPage={() => pageControls.current?.prev()}
+            enabled={canTurnPages}
+          />
         </Group>
       </AppShell.Header>
 
       <AppShell.Main style={{ display: "flex", flexDirection: "column" }}>
         {file ? (
-          <Display file={file} onClose={() => setFile(null)} />
+          <Display file={file} onClose={() => setFile(null)} onPageControls={registerPageControls} />
         ) : (
           <Dashboard onFile={setFile} />
         )}
