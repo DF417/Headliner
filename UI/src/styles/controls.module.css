@@ -1,0 +1,17 @@
+/* Viewer side arrows: keep the subtle look when disabled, just dimmed */
+.navButton:disabled,
+.navButton[data-disabled] {
+  background: transparent;
+  color: var(--ai-color);
+  opacity: 0.25;
+}
+
+/* Filename in the header doubles as a "back to files" link */
+.fileTitle {
+  min-width: 0;
+  border-radius: var(--mantine-radius-sm);
+}
+
+.fileTitle:hover {
+  text-decoration: underline;
+}

@@ -13,10 +13,11 @@
 */
 
 import { useCallback, useRef, useState } from "react"
-import { AppShell, Group, Title } from "@mantine/core"
+import { AppShell, Group, Title, UnstyledButton } from "@mantine/core"
 import Dashboard from "./pages/dashboard"
 import Display from "./pages/display"
 import SettingsDrawer from "./components/drawer"
+import classes from "./styles/controls.module.css"
 
 function App() {
   const [file, setFile] = useState(null);
@@ -32,10 +33,22 @@ function App() {
 
   return (
     <AppShell header={{ height: 60 }} padding="md">
-      {/* Navbar: title left, settings right */}
+      {/* Navbar: title (or open file name) left, settings right */}
       <AppShell.Header>
         <Group h="100%" px="md" justify="space-between" wrap="nowrap">
-          <Title order={3}>Headliner</Title>
+          {file ? (
+            <UnstyledButton
+              className={classes.fileTitle}
+              onClick={() => setFile(null)}
+              title="Back to files"
+            >
+              <Title order={3} style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                {file.name}
+              </Title>
+            </UnstyledButton>
+          ) : (
+            <Title order={3}>Headliner</Title>
+          )}
           <SettingsDrawer
             onNextPage={() => pageControls.current?.next()}
             onPreviousPage={() => pageControls.current?.prev()}
