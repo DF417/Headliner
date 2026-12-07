@@ -6,21 +6,20 @@
 * first page/spread page concerns?
 * hover display - settings, history
 * arrow keys?
-* dynamically adjust page size
 * states:
 *  sheet music page
-*  persistent storage - files, settings
+*  persistent storage - settings
 */
 
 import { useCallback, useRef, useState } from "react"
 import { AppShell, Group, Title, UnstyledButton } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
-import Dashboard from "./pages/dashboard"
-import Display from "./pages/display"
-import SettingsDrawer from "./components/drawer"
-import CameraToggle from "./components/cameraToggle"
-import CalibrateButton from "./components/calibrateButton"
-import useGestureTracker from "./utils/useGestureTracker"
+import Dashboard from "./pages/Dashboard"
+import Display from "./pages/Display"
+import SettingsDrawer from "./features/gestures/SettingsDrawer"
+import CameraToggle from "./features/gestures/CameraToggle"
+import CalibrateButton from "./features/gestures/CalibrateButton"
+import useGestureTracker from "./features/gestures/useGestureTracker"
 import classes from "./styles/controls.module.css"
 
 function App() {

@@ -2,7 +2,7 @@
 // Icon + label colour show the gesture tracker's state at a glance.
 import { Text, UnstyledButton } from "@mantine/core";
 import { ArrowLeftIcon, ArrowRightIcon, CameraIcon, CameraSlashIcon } from "@phosphor-icons/react";
-import classes from "../styles/controls.module.css";
+import classes from "../../styles/controls.module.css";
 
 const GREY = "var(--mantine-color-dimmed)";
 const RED = "var(--mantine-color-red-6)";

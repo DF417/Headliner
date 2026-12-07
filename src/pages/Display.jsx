@@ -1,5 +1,5 @@
 import { Stack } from "@mantine/core";
-import Viewer from "../components/viewerMapper";
+import Viewer from "../features/viewer/Viewer";
 
 export default function Display({ file, onClose, onPageControls }) {
   return (
