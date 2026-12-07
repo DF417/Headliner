@@ -46,3 +46,14 @@
 .cameraToggle[data-flash] {
   background-color: color-mix(in srgb, var(--status-color) 22%, transparent);
 }
+
+/* Dashboard history cards */
+.historyCard {
+  position: relative;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.historyCard:hover {
+  border-color: var(--mantine-primary-color-filled);
+  background-color: var(--mantine-color-default-hover);
+}
