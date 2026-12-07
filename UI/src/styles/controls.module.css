@@ -8,10 +8,41 @@
 
 /* Filename in the header doubles as a "back to files" link */
 .fileTitle {
+  display: block;
   min-width: 0;
+  max-width: 100%;
   border-radius: var(--mantine-radius-sm);
 }
 
 .fileTitle:hover {
   text-decoration: underline;
+}
+
+/* Header camera toggle: icon over a status label, coloured by --status-color */
+.cameraToggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 128px;
+  padding: 4px 12px;
+  border-radius: var(--mantine-radius-md);
+  transition: background-color 150ms ease;
+}
+
+.cameraToggle:hover:not(:disabled) {
+  background-color: var(--mantine-color-default-hover);
+}
+
+.cameraToggle:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.cameraToggle:disabled {
+  cursor: wait;
+}
+
+/* Page-turn flash: tinted background in the status colour */
+.cameraToggle[data-flash] {
+  background-color: color-mix(in srgb, var(--status-color) 22%, transparent);
 }

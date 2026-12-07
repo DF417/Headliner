@@ -1,21 +1,12 @@
 // Settings drawer: gear ActionIcon in the header opens the gesture controls
-import { useDisclosure } from "@mantine/hooks";
 import { ActionIcon } from "@mantine/core";
 import { GearIcon } from "@phosphor-icons/react";
 import GestureControls from "./GestureControls.jsx";
 
-function SettingsDrawer({ onNextPage, onPreviousPage, enabled }) {
-  const [opened, { open, close }] = useDisclosure(false);
-
+function SettingsDrawer({ tracker, opened, onOpen, onClose }) {
   return (
     <>
-      <GestureControls
-        opened={opened}
-        onClose={close}
-        onNextPage={onNextPage}
-        onPreviousPage={onPreviousPage}
-        enabled={enabled}
-      />
+      <GestureControls tracker={tracker} opened={opened} onClose={onClose} />
 
       {/* subtle: highlighted on hover and pressed on click */}
       <ActionIcon
@@ -23,7 +14,7 @@ function SettingsDrawer({ onNextPage, onPreviousPage, enabled }) {
         color="gray"
         size="lg"
         radius="md"
-        onClick={open}
+        onClick={onOpen}
         aria-label="Open settings"
       >
         <GearIcon size={22} />

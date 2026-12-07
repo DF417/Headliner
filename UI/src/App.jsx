@@ -14,9 +14,13 @@
 
 import { useCallback, useRef, useState } from "react"
 import { AppShell, Group, Title, UnstyledButton } from "@mantine/core"
+import { useDisclosure } from "@mantine/hooks"
 import Dashboard from "./pages/dashboard"
 import Display from "./pages/display"
 import SettingsDrawer from "./components/drawer"
+import CameraToggle from "./components/cameraToggle"
+import CalibrateButton from "./components/calibrateButton"
+import useGestureTracker from "./utils/useGestureTracker"
 import classes from "./styles/controls.module.css"
 
 function App() {
@@ -31,11 +35,29 @@ function App() {
     setCanTurnPages(Boolean(controls));
   }, []);
 
+  const [settingsOpen, settings] = useDisclosure(false);
+  const tracker = useGestureTracker({
+    onNextPage: () => pageControls.current?.next(),
+    onPreviousPage: () => pageControls.current?.prev(),
+    enabled: canTurnPages,
+    settingsOpen,
+  });
+
   return (
     <AppShell header={{ height: 60 }} padding="md">
-      {/* Navbar: title (or open file name) left, settings right */}
+      {/* Navbar: title (or open file name) left, camera + calibrate centered, settings right */}
       <AppShell.Header>
-        <Group h="100%" px="md" justify="space-between" wrap="nowrap">
+        <div
+          style={{
+            height: "100%",
+            padding: "0 var(--mantine-spacing-md)",
+            display: "grid",
+            gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, 1fr)",
+            alignItems: "center",
+            gap: "var(--mantine-spacing-md)",
+          }}
+        >
+          <div style={{ minWidth: 0, justifySelf: "start", maxWidth: "100%" }}>
           {file ? (
             <UnstyledButton
               className={classes.fileTitle}
@@ -49,12 +71,22 @@ function App() {
           ) : (
             <Title order={3}>Headliner</Title>
           )}
-          <SettingsDrawer
-            onNextPage={() => pageControls.current?.next()}
-            onPreviousPage={() => pageControls.current?.prev()}
-            enabled={canTurnPages}
-          />
-        </Group>
+          </div>
+
+          <Group gap="xs" wrap="nowrap">
+            <CameraToggle tracker={tracker} />
+            <CalibrateButton tracker={tracker} />
+          </Group>
+
+          <div style={{ justifySelf: "end" }}>
+            <SettingsDrawer
+              tracker={tracker}
+              opened={settingsOpen}
+              onOpen={settings.open}
+              onClose={settings.close}
+            />
+          </div>
+        </div>
       </AppShell.Header>
 
       <AppShell.Main style={{ display: "flex", flexDirection: "column", height: "100dvh" }}>
