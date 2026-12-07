@@ -46,3 +46,7 @@ The webcam feed is processed in the browser. Camera preview is optional. You can
 
 - Official MediaPipe Face Landmarker Web Guide: https://developers.google.com/edge/mediapipe/solutions/vision/face_landmarker/web_js
 - MediaPipe Tasks Vision npm Package: https://www.npmjs.com/package/@mediapipe/tasks-vision
+
+## Credit
+- Premade Mantine modules
+- Claude Code autocomplete using Cursor
