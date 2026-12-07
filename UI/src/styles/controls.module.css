@@ -57,3 +57,31 @@
   border-color: var(--mantine-primary-color-filled);
   background-color: var(--mantine-color-default-hover);
 }
+
+/* Library list rows; the delete button shows on hover/focus (always on touch) */
+.libraryRow {
+  display: flex;
+  align-items: center;
+  border-radius: var(--mantine-radius-sm);
+}
+
+.libraryRow:hover,
+.libraryRow:focus-within {
+  background-color: var(--mantine-color-default-hover);
+}
+
+.rowAction {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.libraryRow:hover .rowAction,
+.libraryRow:focus-within .rowAction {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .rowAction {
+    opacity: 1;
+  }
+}
