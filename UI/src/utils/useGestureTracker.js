@@ -80,6 +80,11 @@ export default function useGestureTracker({
     setLastGesture(null);
   }, [settingsOpen, testing]);
   
+  // Live test runs automatically while Settings is open and calibrated
+  useEffect(() => {
+    setTesting(settingsOpen && calibrated);
+  }, [settingsOpen, calibrated]);
+
   // Keep the page-turn flash up for exactly the cooldown, so it clears
   // when gestures are accepted again.
   useEffect(() => {
@@ -211,7 +216,7 @@ export default function useGestureTracker({
 
     if (options.setupOpen && !options.testing) {
       resetGesture();
-      setStatus("Close Settings to turn pages, or select Start Live Test.");
+      setStatus("Close Settings to turn pages.");
       setPhase("settings");
       return;
     }

@@ -75,7 +75,7 @@ function App() {
 
           <Group gap="xs" wrap="nowrap">
             <CameraToggle tracker={tracker} />
-            <CalibrateButton tracker={tracker} />
+            <CalibrateButton tracker={tracker} size="compact-sm" />
           </Group>
 
           <div style={{ justifySelf: "end" }}>
