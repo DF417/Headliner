@@ -12,7 +12,7 @@ import {
   Text,
 } from "@mantine/core";
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react";
-import CalibrateButton from "./calibrateButton.jsx";
+import CalibrateButton from "./CalibrateButton.jsx";
 
 // Label + typeable number on one line, slider underneath.
 // The number box has a fixed width so the slider never shifts as the value changes.

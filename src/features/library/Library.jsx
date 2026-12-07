@@ -1,8 +1,8 @@
 // Scrollable list of every file in the library, alphabetical.
 import { ActionIcon, Group, Paper, ScrollArea, Text, UnstyledButton } from "@mantine/core";
 import { FilePdfIcon, TrashSimpleIcon } from "@phosphor-icons/react";
-import classes from "../styles/controls.module.css";
-import { formatSize } from "../utils/format";
+import classes from "../../styles/controls.module.css";
+import { formatSize } from "../../utils/format";
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
 

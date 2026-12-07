@@ -1,8 +1,8 @@
-// maps filetype to viewers
+// Picks a viewer for the file type (PDF, image, or unsupported)
 import { useState, useEffect } from "react";
 import { Text } from "@mantine/core";
-import PdfViewer from "./pdfViewer";
-import ViewerToolbar from "./viewerToolbar";
+import PdfViewer from "./PdfViewer";
+import ViewerToolbar from "./ViewerToolbar";
 
 function ImageViewer({ file, onClose }) {
   const [url, setUrl] = useState(null);

@@ -3,8 +3,8 @@ import { Document, Page, pdfjs } from "react-pdf";
 import { useElementSize } from "@mantine/hooks";
 import { ActionIcon, Group, Stack, Switch, Text } from "@mantine/core";
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
-import ViewerToolbar from "./viewerToolbar";
-import classes from "../styles/controls.module.css";
+import ViewerToolbar from "./ViewerToolbar";
+import classes from "../../styles/controls.module.css";
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   "pdfjs-dist/build/pdf.worker.min.mjs",

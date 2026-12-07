@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { ActionIcon, Card, SimpleGrid, Stack, Text, UnstyledButton } from "@mantine/core";
 import { FileIcon, XIcon } from "@phosphor-icons/react";
-import FileDrop from "../components/fileDrop";
-import Library from "../components/library";
+import FileDrop from "../features/library/FileDrop";
+import Library from "../features/library/Library";
 import {
   HISTORY_LIMIT,
   forgetOpened,
@@ -10,7 +10,7 @@ import {
   listFiles,
   openStoredFile,
   removeFile,
-} from "../utils/fileStore";
+} from "../features/library/fileStore";
 import { formatSize, timeAgo } from "../utils/format";
 import classes from "../styles/controls.module.css";
 
