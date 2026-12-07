@@ -14,7 +14,7 @@ function ImageViewer({ file }) {
   }, [file]);
 
   return url ? (
-    <img src={url} alt={file.name} style={{ maxWidth: "100%", maxHeight: "80vh", margin: "0 auto", display: "block" }} />
+    <img src={url} alt={file.name} style={{ flex: 1, minHeight: 0, width: "100%", objectFit: "contain", display: "block" }} />
   ) : null;
 }
 

@@ -44,7 +44,7 @@ function App() {
         </Group>
       </AppShell.Header>
 
-      <AppShell.Main style={{ display: "flex", flexDirection: "column" }}>
+      <AppShell.Main style={{ display: "flex", flexDirection: "column", height: "100dvh" }}>
         {file ? (
           <Display file={file} onClose={() => setFile(null)} onPageControls={registerPageControls} />
         ) : (

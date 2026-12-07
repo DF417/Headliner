@@ -2,7 +2,6 @@
 
 // TODO: change icon to music note
 // red on error
-// fix height to be dynamic
 // error messages
 
 import { Group, Text } from '@mantine/core';
@@ -19,8 +18,11 @@ export default function FileDrop({ onFile }) {
       maxSize={MAX_SIZE * 1024 ** 2}
       accept={PDF_MIME_TYPE}
       multiple={false}
+      // Grow to fill the space left on the dashboard
+      style={{ flex: 1, minHeight: 200, display: 'flex' }}
+      styles={{ inner: { flex: 1, display: 'flex' } }}
     >
-      <Group justify="center" gap="xl" mih={500} style={{ pointerEvents: 'none' }}>
+      <Group justify="center" gap="xl" style={{ flex: 1, pointerEvents: 'none' }}>
         <Dropzone.Accept>
           <UploadSimpleIcon size={52} color="var(--mantine-color-blue-6)" />
         </Dropzone.Accept>

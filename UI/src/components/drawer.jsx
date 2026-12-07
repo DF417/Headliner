@@ -17,7 +17,7 @@ function SettingsDrawer({ onNextPage, onPreviousPage, enabled }) {
         enabled={enabled}
       />
 
-      {/* subtle: highlighted on hover; light: stays highlighted while the drawer is open */}
+      {/* subtle: highlighted on hover and pressed on click */}
       <ActionIcon
         variant="subtle"
         color="gray"

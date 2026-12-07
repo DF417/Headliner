@@ -7,7 +7,7 @@ const HISTORY = ["History 1", "History 2", "History 3"];
 
 export default function Dashboard({ onFile }) {
   return (
-    <Stack gap="md" style={{ flex: 1 }}>
+    <Stack gap="md" style={{ flex: 1, minHeight: 0 }}>
       {/* File DropZone */}
       <FileDrop onFile={onFile} />
 
