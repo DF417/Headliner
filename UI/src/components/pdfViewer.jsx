@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
-import { Stack, Group, Switch, Text } from "@mantine/core";
+import { ActionIcon, Stack, Group, Switch, Text } from "@mantine/core";
 import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react";
+import GestureControls from "./GestureControls.jsx";
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL(
   "pdfjs-dist/build/pdf.worker.min.mjs",
@@ -21,10 +22,16 @@ export default function PdfViewer({ file }) {
   return (
     <>
       <Stack w="100%">
+         <GestureControls
+           onNextPage={next}
+          onPreviousPage={prev}
+          enabled={numPages > 0}
+        />
+        
         {/* Page numbers and spread toggle */}
         <Group justify="space-between" mb="sm" w="100%">
           <Text>
-            { {page} / {numPages} } {/* doesn't work */}
+            Page {page} of {numPages}
           </Text>
           <Switch label="Two pages" checked={false} onChange={() => console.log("checked")} /> {/* placeholder */}
         </Group>
