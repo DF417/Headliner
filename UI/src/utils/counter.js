@@ -1,3 +1,4 @@
+// but why?
 export function setupCounter(element) {
   let counter = 0
   const setCounter = (count) => {

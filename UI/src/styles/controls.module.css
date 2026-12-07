@@ -1,0 +1,87 @@
+/* Viewer side arrows: keep the subtle look when disabled, just dimmed */
+.navButton:disabled,
+.navButton[data-disabled] {
+  background: transparent;
+  color: var(--ai-color);
+  opacity: 0.25;
+}
+
+/* Filename in the header doubles as a "back to files" link */
+.fileTitle {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  border-radius: var(--mantine-radius-sm);
+}
+
+.fileTitle:hover {
+  text-decoration: underline;
+}
+
+/* Header camera toggle: icon over a status label, coloured by --status-color */
+.cameraToggle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 128px;
+  padding: 4px 12px;
+  border-radius: var(--mantine-radius-md);
+  transition: background-color 150ms ease;
+}
+
+.cameraToggle:hover:not(:disabled) {
+  background-color: var(--mantine-color-default-hover);
+}
+
+.cameraToggle:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.cameraToggle:disabled {
+  cursor: wait;
+}
+
+/* Page-turn flash: tinted background in the status colour */
+.cameraToggle[data-flash] {
+  background-color: color-mix(in srgb, var(--status-color) 22%, transparent);
+}
+
+/* Dashboard history cards */
+.historyCard {
+  position: relative;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.historyCard:hover {
+  border-color: var(--mantine-primary-color-filled);
+  background-color: var(--mantine-color-default-hover);
+}
+
+/* Library list rows; the delete button shows on hover/focus (always on touch) */
+.libraryRow {
+  display: flex;
+  align-items: center;
+  border-radius: var(--mantine-radius-sm);
+}
+
+.libraryRow:hover,
+.libraryRow:focus-within {
+  background-color: var(--mantine-color-default-hover);
+}
+
+.rowAction {
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+
+.libraryRow:hover .rowAction,
+.libraryRow:focus-within .rowAction {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .rowAction {
+    opacity: 1;
+  }
+}
